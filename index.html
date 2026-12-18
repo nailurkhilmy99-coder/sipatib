@@ -162,17 +162,17 @@
           <form id="formViolation" onsubmit="submitViolationForm(event)" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-5">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
-                <h3 class="font-bold text-slate-900 text-sm">Langkah 2: Pilih Jenis Pelanggaran</h3>
-                <p class="text-xs text-slate-500">Centang jenis pelanggaran siswa hari ini</p>
+                <h3 class="font-bold text-slate-900 text-sm">Langkah 2: Pilih Jenis Pelanggaran / Reward</h3>
+                <p class="text-xs text-slate-500">Centang pelanggaran atau penghargaan siswa hari ini</p>
               </div>
               <span class="text-xs font-extrabold text-rose-600 bg-rose-50 px-3 py-1 rounded-xl">Total: <span id="totalPointCounter">0</span> Poin</span>
             </div>
-            <div class="flex space-x-2 border-b border-slate-100 pb-2">
+            <div class="flex flex-wrap gap-2 border-b border-slate-100 pb-2">
               <button type="button" onclick="filterCategoryTab('ALL')" id="catTabALL" class="px-3 py-1.5 text-xs font-bold rounded-xl bg-brand-900 text-white">Semua Jenis</button>
               <button type="button" onclick="filterCategoryTab('RINGAN')" id="catTabRINGAN" class="px-3 py-1.5 text-xs font-bold rounded-xl bg-slate-100 text-slate-600">Ringan</button>
               <button type="button" onclick="filterCategoryTab('SEDANG')" id="catTabSEDANG" class="px-3 py-1.5 text-xs font-bold rounded-xl bg-slate-100 text-slate-600">Sedang</button>
               <button type="button" onclick="filterCategoryTab('BERAT')" id="catTabBERAT" class="px-3 py-1.5 text-xs font-bold rounded-xl bg-slate-100 text-slate-600">Berat</button>
-              <button type="button" onclick="filterCategoryTab('PRESTASI')" id="catTabPRESTASI" class="px-3 py-1.5 text-xs font-bold rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">+ Prestasi</button>
+              <button type="button" onclick="filterCategoryTab('PRESTASI')" id="catTabPRESTASI" class="px-3 py-1.5 text-xs font-bold rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">+ Prestasi / Reward</button>
             </div>
             <div id="violationChecklistGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-72 overflow-y-auto custom-scrollbar p-1"></div>
             <div id="osisOfficerNameWrapper" class="hidden">
@@ -184,10 +184,10 @@
               <input type="text" id="inputNote" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold" placeholder="Catatan Tambahan (Opsional)">
             </div>
             <div>
-              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Bukti Foto Pelanggaran (Opsional - Simpan ke Google Drive)</label>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Bukti Foto (Opsional - Simpan ke Google Drive)</label>
               <input type="file" id="inputPhotoEvidence" accept="image/*" capture="environment" class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-slate-800 file:text-white">
             </div>
-            <button type="submit" id="btnSubmitViolation" class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-extrabold rounded-xl shadow-lg text-sm">Simpan Catatan Pelanggaran Hari Ini</button>
+            <button type="submit" id="btnSubmitViolation" class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-extrabold rounded-xl shadow-lg text-sm">Simpan Catatan Hari Ini</button>
           </form>
         </div>
 
@@ -195,7 +195,7 @@
         <div id="viewTodayLogs" class="tab-panel hidden space-y-5">
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
             <div>
-              <h3 class="font-extrabold text-slate-900 text-base">Rekapitulasi Pelanggaran Hari Ini</h3>
+              <h3 class="font-extrabold text-slate-900 text-base">Rekapitulasi Pelanggaran & Reward Hari Ini</h3>
               <p class="text-xs text-slate-500">Data tersinkronisasi real-time dengan Google Sheets</p>
             </div>
             <div class="flex items-center space-x-2">
@@ -208,7 +208,7 @@
               <thead class="bg-slate-50 text-slate-500 font-bold uppercase border-b">
                 <tr>
                   <th class="p-3.5">Waktu</th><th class="p-3.5">Siswa</th><th class="p-3.5">Kelas</th>
-                  <th class="p-3.5">Jenis Pelanggaran</th><th class="p-3.5">Kategori</th>
+                  <th class="p-3.5">Keterangan</th><th class="p-3.5">Kategori</th>
                   <th class="p-3.5 text-center">Poin</th><th class="p-3.5">Petugas</th><th class="p-3.5 text-center">Aksi</th>
                 </tr>
               </thead>
@@ -233,7 +233,7 @@
             <div class="bg-white rounded-2xl p-4 border border-slate-200"><p class="text-[11px] font-bold text-slate-400 uppercase">Siswa Terlibat</p><h4 class="text-2xl font-black text-purple-600 mt-0.5" id="dashStudentCount">0</h4></div>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div class="bg-white rounded-2xl p-5 border border-slate-200"><h4 class="font-bold text-sm mb-3">Grafik Pelanggaran Per Kelas</h4><div class="h-64"><canvas id="chartClassViolations"></canvas></div></div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200"><h4 class="font-bold text-sm mb-3">Grafik Poin Per Kelas</h4><div class="h-64"><canvas id="chartClassViolations"></canvas></div></div>
             <div class="bg-white rounded-2xl p-5 border border-slate-200"><h4 class="font-bold text-sm mb-3">Komposisi Kategori</h4><div class="h-64"><canvas id="chartCategoryPie"></canvas></div></div>
           </div>
         </div>
@@ -250,7 +250,7 @@
           <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
             <table class="w-full text-left text-xs">
               <thead class="bg-slate-50 text-slate-500 font-bold uppercase border-b">
-                <tr><th class="p-3.5 text-center">No</th><th class="p-3.5">NISN</th><th class="p-3.5">Nama Siswa</th><th class="p-3.5">Kelas</th><th class="p-3.5 text-center">Total Poin</th><th class="p-3.5">Status</th><th class="p-3.5 text-center">Cetak</th></tr>
+                <tr><th class="p-3.5 text-center">No</th><th class="p-3.5">NISN</th><th class="p-3.5">Nama Siswa</th><th class="p-3.5">Kelas</th><th class="p-3.5 text-center">Total Poin</th><th class="p-3.5">Status</th><th class="p-3.5 text-center">Aksi</th></tr>
               </thead>
               <tbody id="studentPointsTableBody" class="divide-y divide-slate-100"></tbody>
             </table>
@@ -268,7 +268,7 @@
                 <button onclick="downloadStudentTemplate()" class="text-[11px] text-brand-600 font-bold hover:underline">Unduh Template Excel Siswa</button>
               </div>
               <div class="p-4 rounded-xl border bg-slate-50 space-y-2">
-                <h4 class="font-bold text-xs uppercase">2. Impor Jenis Pelanggaran</h4>
+                <h4 class="font-bold text-xs uppercase">2. Impor Jenis Pelanggaran / Reward</h4>
                 <input type="file" id="fileImportViolations" accept=".xlsx,.xls" class="block w-full text-xs">
                 <button onclick="downloadViolationTemplate()" class="text-[11px] text-amber-700 font-bold hover:underline">Unduh Template Excel Pelanggaran</button>
               </div>
@@ -277,7 +277,7 @@
               <input type="text" id="inputFilterMasterSiswa" oninput="renderMasterTables()" placeholder="Filter nama / kelas..." class="px-3 py-1.5 text-xs rounded-xl border bg-slate-50 w-56">
               <div class="flex gap-2">
                 <button onclick="toggleMasterTableView('siswa')" id="btnTabMasterSiswa" class="px-3 py-1.5 text-xs font-bold rounded-xl bg-brand-900 text-white">Siswa (<span id="countMasterSiswa">0</span>)</button>
-                <button onclick="toggleMasterTableView('kategori')" id="btnTabMasterKategori" class="px-3 py-1.5 text-xs font-bold rounded-xl bg-slate-100 text-slate-600">Pelanggaran (<span id="countMasterKategori">0</span>)</button>
+                <button onclick="toggleMasterTableView('kategori')" id="btnTabMasterKategori" class="px-3 py-1.5 text-xs font-bold rounded-xl bg-slate-100 text-slate-600">Pelanggaran & Reward (<span id="countMasterKategori">0</span>)</button>
               </div>
             </div>
             <div id="masterSiswaTableContainer" class="overflow-x-auto border rounded-xl max-h-[600px] custom-scrollbar bg-white">
@@ -288,7 +288,7 @@
             </div>
             <div id="masterKategoriTableContainer" class="hidden overflow-x-auto border rounded-xl max-h-[600px] custom-scrollbar bg-white">
               <table class="w-full text-left text-xs">
-                <thead class="bg-slate-100 font-bold uppercase sticky top-0 border-b"><tr><th class="p-3">Kode</th><th class="p-3">Kategori</th><th class="p-3">Jenis Pelanggaran</th><th class="p-3 text-center">Poin</th><th class="p-3">Deskripsi</th><th class="p-3 text-center">Aksi</th></tr></thead>
+                <thead class="bg-slate-100 font-bold uppercase sticky top-0 border-b"><tr><th class="p-3">Kode</th><th class="p-3">Kategori</th><th class="p-3">Jenis Pelanggaran / Reward</th><th class="p-3 text-center">Poin</th><th class="p-3">Deskripsi</th><th class="p-3 text-center">Aksi</th></tr></thead>
                 <tbody id="masterKategoriTableBody" class="divide-y divide-slate-100"></tbody>
               </table>
             </div>
@@ -298,12 +298,12 @@
         <!-- VIEW 6: VIOLATIONS SETTING -->
         <div id="viewViolations" class="tab-panel hidden space-y-5">
           <div class="bg-white rounded-2xl p-5 border border-slate-200 flex items-center justify-between">
-            <h3 class="font-extrabold text-base">Master Jenis Pelanggaran</h3>
-            <button onclick="openAddViolationModal()" class="px-4 py-2 bg-amber-600 text-white font-bold text-xs rounded-xl">+ Tambah Jenis Pelanggaran</button>
+            <h3 class="font-extrabold text-base">Master Jenis Pelanggaran & Reward</h3>
+            <button onclick="openAddViolationModal()" class="px-4 py-2 bg-amber-600 text-white font-bold text-xs rounded-xl">+ Tambah Jenis</button>
           </div>
           <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
             <table class="w-full text-left text-xs">
-              <thead class="bg-slate-50 font-bold uppercase border-b"><tr><th class="p-3.5">Kode</th><th class="p-3.5">Kategori</th><th class="p-3.5">Jenis Pelanggaran</th><th class="p-3.5 text-center">Poin</th><th class="p-3.5">Deskripsi</th><th class="p-3.5 text-center">Aksi</th></tr></thead>
+              <thead class="bg-slate-50 font-bold uppercase border-b"><tr><th class="p-3.5">Kode</th><th class="p-3.5">Kategori</th><th class="p-3.5">Jenis Pelanggaran / Reward</th><th class="p-3.5 text-center">Poin</th><th class="p-3.5">Deskripsi</th><th class="p-3.5 text-center">Aksi</th></tr></thead>
               <tbody id="violationsSettingTableBody" class="divide-y divide-slate-100"></tbody>
             </table>
           </div>
@@ -322,7 +322,6 @@
             <button type="submit" class="px-5 py-2.5 bg-brand-600 text-white font-bold text-xs rounded-xl">Simpan Pengaturan</button>
           </form>
 
-          <!-- Arsip & Reset Data Tahunan -->
           <div class="bg-rose-50 rounded-2xl p-6 border border-rose-200 space-y-3 max-w-2xl">
             <h3 class="font-extrabold text-sm text-rose-900 uppercase">Tutup Tahun Ajaran / Arsipkan Log</h3>
             <p class="text-xs text-rose-700">Memindahkan seluruh <code>Log_Pelanggaran</code> ke sheet arsip baru di Google Sheets dan mereset poin pelanggaran aktif menjadi 0.</p>
@@ -340,18 +339,18 @@
   <div id="modalAddViolation" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
     <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden">
       <div class="bg-brand-900 px-5 py-4 text-white flex items-center justify-between">
-        <h3 class="font-bold text-sm">Tambah / Edit Jenis Pelanggaran</h3>
+        <h3 class="font-bold text-sm">Tambah / Edit Pelanggaran & Reward</h3>
         <button onclick="closeAddViolationModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form onsubmit="handleSaveSingleViolation(event)" class="p-5 space-y-4">
-        <input type="text" id="modalViolCode" required class="w-full px-3.5 py-2 rounded-xl border text-xs font-semibold" placeholder="Kode (PLG-008)">
+        <input type="text" id="modalViolCode" required class="w-full px-3.5 py-2 rounded-xl border text-xs font-semibold" placeholder="Kode (PLG-008 / RWD-006)">
         <select id="modalViolCategory" class="w-full px-3.5 py-2 rounded-xl border text-xs font-bold">
           <option value="RINGAN">RINGAN</option>
           <option value="SEDANG">SEDANG</option>
           <option value="BERAT">BERAT</option>
           <option value="PRESTASI">PRESTASI (Pengurang Poin)</option>
         </select>
-        <input type="text" id="modalViolName" required class="w-full px-3.5 py-2 rounded-xl border text-xs font-semibold" placeholder="Nama Jenis Pelanggaran / Prestasi">
+        <input type="text" id="modalViolName" required class="w-full px-3.5 py-2 rounded-xl border text-xs font-semibold" placeholder="Nama Jenis Pelanggaran / Reward">
         <input type="number" id="modalViolPoint" required class="w-full px-3.5 py-2 rounded-xl border text-xs font-bold" placeholder="Bobot Poin">
         <input type="text" id="modalViolDesc" class="w-full px-3.5 py-2 rounded-xl border text-xs font-semibold" placeholder="Deskripsi">
         <div class="flex justify-end gap-2 pt-2">
@@ -389,7 +388,7 @@
           <div>Total Poin: <strong class="text-rose-600" id="printStudentPoints">0 Poin</strong></div>
         </div>
         <table class="w-full text-left text-xs border border-slate-300">
-          <thead class="bg-slate-100 font-bold"><tr><th class="p-2 border">Tanggal</th><th class="p-2 border">Jenis Pelanggaran</th><th class="p-2 border">Kategori</th><th class="p-2 border text-center">Poin</th></tr></thead>
+          <thead class="bg-slate-100 font-bold"><tr><th class="p-2 border">Tanggal</th><th class="p-2 border">Keterangan</th><th class="p-2 border">Kategori</th><th class="p-2 border text-center">Poin</th></tr></thead>
           <tbody id="printViolationsTableBody"></tbody>
         </table>
         <div class="pt-8 grid grid-cols-2 text-center text-xs">
@@ -401,9 +400,6 @@
   </div>
 
   <script>
-    // =========================================================================
-    // URL DEPLOY GOOGLE APPS SCRIPT (/exec)
-    // =========================================================================
     const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwVs3t-tLSZaTtmdEmDpj1XOdXblYkqqjSF6WgQ1jinNYsjZtbo--3VpHtJqNBogDsh/exec';
 
     let currentUser = null;
@@ -423,7 +419,6 @@
     let chartClassInstance = null;
     let chartCategoryInstance = null;
 
-    // Helper Komunikasi API POST ke Google Apps Script
     async function callApi(action, data = {}) {
       const statusEl = document.getElementById('syncStatusText');
       if (statusEl) statusEl.innerText = 'Menyinkronkan ke Google Sheets...';
@@ -484,13 +479,11 @@
       const isOsis = currentUser.role === 'OSIS';
       document.querySelectorAll('.admin-only').forEach(el => el.classList.toggle('hidden', isOsis));
 
-      // Tampilkan kolom wajib isi Nama Petugas Piket khusus OSIS
       const officerWrap = document.getElementById('osisOfficerNameWrapper');
       if (officerWrap) {
         officerWrap.classList.toggle('hidden', !isOsis);
         if (isOsis) {
-          const savedName = localStorage.getItem('sipatib_osis_officer_name') || '';
-          document.getElementById('inputOfficerName').value = savedName;
+          document.getElementById('inputOfficerName').value = localStorage.getItem('sipatib_osis_officer_name') || '';
         }
       }
 
@@ -606,7 +599,7 @@
       const list = activeCategoryTab === 'ALL' ? masterKategori : masterKategori.filter(v => v.kategori === activeCategoryTab);
       grid.innerHTML = list.map(item => {
         const isChecked = selectedViolations.some(v => v.id === item.id);
-        const isPrestasi = item.kategori === 'PRESTASI';
+        const isPrestasi = item.kategori === 'PRESTASI' || Number(item.poin) < 0;
         const ptLabel = isPrestasi ? `-${Math.abs(item.poin)}` : `+${item.poin}`;
         const ptColor = isPrestasi ? 'text-emerald-600' : 'text-rose-600';
         return `<div class="p-3 rounded-xl border cursor-pointer flex items-start space-x-3 ${isChecked ? (isPrestasi ? 'bg-emerald-50 border-emerald-300' : 'bg-amber-50 border-amber-300') : 'bg-slate-50 border-slate-200'}" onclick="toggleViolationSelection('${escapeHtml(item.id)}')">
@@ -654,7 +647,6 @@
         officerName = `OSIS - ${inputOfficer}`;
       }
 
-      // Baca file bukti foto ke Base64 jika ada
       let photoBase64 = '', photoMimeType = '';
       const photoFile = document.getElementById('inputPhotoEvidence')?.files?.[0];
       if (photoFile) {
@@ -678,7 +670,7 @@
           photoBase64: photoBase64, photoMimeType: photoMimeType, forceSave: forceSave
         });
         if (res.status === 'duplicate') {
-          btn.disabled = false; btn.innerText = 'Simpan Catatan Pelanggaran Hari Ini';
+          btn.disabled = false; btn.innerText = 'Simpan Catatan Hari Ini';
           if (confirm(res.message + '\n\nTetap simpan sebagai catatan baru?')) {
             return submitViolationForm(null, true);
           }
@@ -695,7 +687,7 @@
           renderTodayLogs();
         } else alert('Gagal: ' + res.message);
       } catch (err) { alert('Error koneksi API: ' + err.message); }
-      btn.disabled = false; btn.innerText = 'Simpan Catatan Pelanggaran Hari Ini';
+      btn.disabled = false; btn.innerText = 'Simpan Catatan Hari Ini';
     }
 
     function sendWhatsAppMessage(nama, kelas, detail, poin) {
@@ -797,7 +789,7 @@
       document.getElementById('printStudentNisn').innerText = s.nisn || '-';
       document.getElementById('printStudentClass').innerText = s.kelas || '-';
       document.getElementById('printStudentPoints').innerText = logs.reduce((a,l)=>a+Number(l.poin||0),0) + ' Poin';
-      document.getElementById('printViolationsTableBody').innerHTML = logs.map(l => `<tr><td class="p-2 border">${escapeHtml((l.waktu||'').split(' ')[0])}</td><td class="p-2 border">${escapeHtml(l.jenis)}</td><td class="p-2 border">${escapeHtml(l.kategori)}</td><td class="p-2 border text-center">+${l.poin}</td></tr>`).join('');
+      document.getElementById('printViolationsTableBody').innerHTML = logs.map(l => `<tr><td class="p-2 border">${escapeHtml((l.waktu||'').split(' ')[0])}</td><td class="p-2 border">${escapeHtml(l.jenis)}</td><td class="p-2 border">${escapeHtml(l.kategori)}</td><td class="p-2 border text-center">${Number(l.poin)<0?l.poin:'+'+l.poin}</td></tr>`).join('');
       document.getElementById('modalPrintPreview').classList.remove('hidden');
     }
     function closePrintModal() { document.getElementById('modalPrintPreview').classList.add('hidden'); }
@@ -817,7 +809,15 @@
     }
 
     function renderViolationsTable() {
-      const html = masterKategori.map(v => `<tr><td class="p-3 font-mono">${escapeHtml(v.id)}</td><td class="p-3 font-bold">${escapeHtml(v.kategori)}</td><td class="p-3 font-bold">${escapeHtml(v.jenis)}</td><td class="p-3 text-center text-rose-600 font-bold">+${v.poin}</td><td class="p-3">${escapeHtml(v.deskripsi||'-')}</td><td class="p-3 text-center space-x-2"><button onclick="editViolation('${escapeHtml(v.id)}')" class="text-brand-600 font-bold">Edit</button><button onclick="deleteViolation('${escapeHtml(v.id)}')" class="text-rose-600 font-bold">Hapus</button></td></tr>`).join('');
+      const html = masterKategori.map(v => {
+        const isPrestasi = v.kategori === 'PRESTASI' || Number(v.poin) < 0;
+        const ptText = isPrestasi ? `-${Math.abs(Number(v.poin))}` : `+${v.poin}`;
+        const ptClass = isPrestasi ? 'text-emerald-600' : 'text-rose-600';
+        const catBadge = isPrestasi
+          ? '<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">PRESTASI / REWARD</span>'
+          : escapeHtml(v.kategori);
+        return `<tr><td class="p-3 font-mono">${escapeHtml(v.id)}</td><td class="p-3 font-bold">${catBadge}</td><td class="p-3 font-bold">${escapeHtml(v.jenis)}</td><td class="p-3 text-center ${ptClass} font-bold">${ptText}</td><td class="p-3">${escapeHtml(v.deskripsi||'-')}</td><td class="p-3 text-center space-x-2"><button onclick="editViolation('${escapeHtml(v.id)}')" class="text-brand-600 font-bold">Edit</button><button onclick="deleteViolation('${escapeHtml(v.id)}')" class="text-rose-600 font-bold">Hapus</button></td></tr>`;
+      }).join('');
       ['violationsSettingTableBody','masterKategoriTableBody'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = html; });
     }
 
@@ -889,7 +889,7 @@
     }
 
     async function deleteViolation(id) {
-      if (!confirm('Hapus jenis pelanggaran ini?')) return;
+      if (!confirm('Hapus jenis pelanggaran/reward ini?')) return;
       await callApi('deleteSingleViolation', { id: id });
       loadInitialData();
     }
