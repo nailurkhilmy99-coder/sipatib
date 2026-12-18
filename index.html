@@ -439,6 +439,19 @@
 
     window.onload = function() {
       lucide.createIcons();
+      setupExcelImportListeners();
+      const saved = localStorage.getItem('sipatib_current_user');
+      if (saved) {
+        try {
+          currentUser = JSON.parse(saved);
+          setupUserSessionUI();
+        } catch (e) {
+          localStorage.removeItem('sipatib_current_user');
+        }
+      }
+      loadInitialData();
+    };
+
     async function handleLogin(e) {
       e.preventDefault();
       const u = document.getElementById('loginUsername').value.trim().toLowerCase();
@@ -616,6 +629,16 @@
       });
       renderViolationChecklist();
     }
+
+    function toggleViolationSelection(id) {
+      const found = masterKategori.find(v => v.id === id);
+      if (!found) return;
+      const idx = selectedViolations.findIndex(v => v.id === id);
+      if (idx >= 0) selectedViolations.splice(idx, 1);
+      else selectedViolations.push(found);
+      renderViolationChecklist();
+    }
+
     async function submitViolationForm(e, forceSave = false) {
       if (e) e.preventDefault();
       if (!selectedStudent) return alert('Pilih siswa terlebih dahulu!');
@@ -706,56 +729,6 @@
               <td class="p-3.5 text-center whitespace-nowrap">${fotoBtn}${waBtn}<button onclick="deleteTodayLog('${escapeHtml(l.id)}')" class="text-rose-600 font-bold">Hapus</button></td>
             </tr>`;
           }).join('');
-    }
-      renderViolationChecklist();
-    }
-
-    async function submitViolationForm(e) {
-      e.preventDefault();
-      if (!selectedStudent) return alert('Pilih siswa terlebih dahulu!');
-      if (selectedViolations.length === 0) return alert('Pilih minimal 1 jenis pelanggaran!');
-      const btn = document.getElementById('btnSubmitViolation');
-      btn.disabled = true; btn.innerText = 'Menyimpan...';
-      try {
-        const res = await callApi('saveViolationLog', {
-          nisn: selectedStudent.nisn || '-', namaSiswa: selectedStudent.nama,
-          kelas: selectedStudent.kelas || '-', jenjang: selectedStudent.jenjang || '-',
-          lokasi: document.getElementById('inputLocation').value.trim() || 'Gerbang Pagi',
-          catatan: document.getElementById('inputNote').value.trim() || '-',
-          petugas: currentUser.fullName, rolePetugas: currentUser.role, items: selectedViolations
-        });
-        if (res.status === 'success') {
-          alert('Berhasil disimpan ke Google Sheets!');
-          clearSelectedStudent(); selectedViolations = [];
-          document.getElementById('inputLocation').value = ''; document.getElementById('inputNote').value = '';
-          renderViolationChecklist();
-          violationLogs = res.logs || violationLogs;
-          renderTodayLogs();
-        } else alert('Gagal: ' + res.message);
-      } catch (err) { alert('Error koneksi API: ' + err.message); }
-      btn.disabled = false; btn.innerText = 'Simpan Catatan Pelanggaran Hari Ini';
-    }
-
-    function renderTodayLogs() {
-      const tbody = document.getElementById('todayLogsTableBody');
-      const todayStr = new Date().toISOString().split('T')[0];
-      let list = violationLogs.filter(l => (l.waktu || '').startsWith(todayStr));
-      if (currentUser && currentUser.role === 'TATIB_7') list = list.filter(l => String(l.jenjang) === '7');
-      if (currentUser && currentUser.role === 'TATIB_8') list = list.filter(l => String(l.jenjang) === '8');
-      if (currentUser && currentUser.role === 'TATIB_9') list = list.filter(l => String(l.jenjang) === '9');
-      document.getElementById('todayLogCountBadge').innerText = `${list.length} Transaksi`;
-      tbody.innerHTML = list.length === 0
-        ? `<tr><td colspan="8" class="p-4 text-center text-slate-400">Belum ada catatan hari ini.</td></tr>`
-        : list.map(l => `<tr>
-            <td class="p-3.5 font-mono text-slate-500">${escapeHtml((l.waktu || '').split(' ')[1] || l.waktu)}</td>
-            <td class="p-3.5 font-bold">${escapeHtml(l.namaSiswa)}</td>
-            <td class="p-3.5 font-semibold text-brand-700">${escapeHtml(l.kelas)}</td>
-            <td class="p-3.5">${escapeHtml(l.jenis)}</td>
-            <td class="p-3.5 font-bold">${escapeHtml(l.kategori)}</td>
-            <td class="p-3.5 text-center font-extrabold text-rose-600">+${l.poin}</td>
-            <td class="p-3.5 text-slate-500">${escapeHtml(l.petugas)}</td>
-            <td class="p-3.5 text-center"><button onclick="deleteTodayLog('${escapeHtml(l.id)}')" class="text-rose-600 font-bold">Hapus</button></td>
-          </tr>`).join('');
     }
 
     async function deleteTodayLog(idLog) {
